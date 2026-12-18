@@ -191,7 +191,7 @@ export const translations = {
       ],
       profileTitle: 'Official Corporate & Verification Profile',
       profileNote:
-        'Verified corporate registration and official contact details for D-U-N-S, Apple Developer Organization, and global storefront verification. Remaining optional fields will be updated once issued.',
+        'Vale Studio is an interactive software development studio operated by Shandong Hengyuanda Communications Technology Co., Ltd. Below are verified corporate registration and official contact details for D-U-N-S, Apple Developer Organization, and global storefront verification.',
       fields: {
         legalName: 'Legal Entity Name',
         brandName: 'Studio / Brand Name',
@@ -552,7 +552,7 @@ export const translations = {
       ],
       profileTitle: '企业工商与官方核验信息表',
       profileNote:
-        '以下为已核验公示的公司工商登记与官方联络信息，用于邓白氏（D-U-N-S）及 Apple 组织开发者账号核验；其余可选扩展字段将在取得对应编号或委任后补充更新。',
+        '山谷工坊（Vale Studio）为山东恒源达通讯科技有限公司旗下互动娱乐与软件研发工作室。以下为已核验公示的公司工商登记与官方联络信息，用于邓白氏（D-U-N-S）及 Apple 组织开发者账号核验。',
       fields: {
         legalName: '公司法定全称',
         brandName: '工作室 / 品牌名称',

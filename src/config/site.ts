@@ -18,9 +18,9 @@ export const siteConfig = {
     addressEn:
       'Room 203-5, 2/F, Building 22, Hualan Shuzhi Port, No. 568 Jiushui East Road, Licang District, Qingdao, Shandong, China',
     addressZh: '山东省青岛市李沧区九水东路568号华澜·数智港22号楼2层203-5',
-    phone: '',
-    workingHoursEn: '',
-    workingHoursZh: '',
+    phone: '+86 132 5677 9712',
+    workingHoursEn: 'Mon–Fri 09:00–18:00 (UTC+8)',
+    workingHoursZh: '周一至周五 09:00–18:00 (UTC+8)',
     domain: 'www.dewshire.com',
     emails: {
       contact: 'hengyuandatongxun@163.com',
