@@ -1,0 +1,87 @@
+name: Deploy Website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install and build website
+        env:
+          SITE_URL: https://www.dewshire.com
+        run: |
+          npm ci
+          npm run build
+
+  deploy:
+    name: Deploy production
+    needs: [check]
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[skip deploy]'))
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: dio-website-prod
+      cancel-in-progress: false
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Build local deployment image
+        run: |
+          docker buildx build --load --platform linux/amd64 \
+            --tag "dio-website:${GITHUB_SHA}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --build-arg SITE_URL=https://www.dewshire.com \
+            --build-arg NGINX_CONFIG=nginx.conf \
+            .
+      - name: Stream image to dio-deploy
+        env:
+          DIO_DEPLOY_HOST: ${{ vars.DIO_DEPLOY_HOST }}
+          DIO_DEPLOY_PORT: ${{ vars.DIO_DEPLOY_PORT }}
+          DIO_DEPLOY_KEY: ${{ secrets.DIO_DEPLOY_KEY }}
+          DIO_DEPLOY_KNOWN_HOSTS: ${{ secrets.DIO_DEPLOY_KNOWN_HOSTS }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            main_head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+            if [[ "$main_head" != "$GITHUB_SHA" ]]; then
+              printf 'Skipping deployment superseded by %s\n' "$main_head"
+              exit 0
+            fi
+          fi
+          unset GH_TOKEN
+          : "${DIO_DEPLOY_HOST:?Set DIO_DEPLOY_HOST}"
+          : "${DIO_DEPLOY_KEY:?Set DIO_DEPLOY_KEY}"
+          : "${DIO_DEPLOY_KNOWN_HOSTS:?Set DIO_DEPLOY_KNOWN_HOSTS}"
+          umask 077
+          ssh_dir=$(mktemp -d "$RUNNER_TEMP/dio-ssh.XXXXXXXX")
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$DIO_DEPLOY_KEY" > "$ssh_dir/deploy_key"
+          printf '%s\n' "$DIO_DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          chmod 600 "$ssh_dir/deploy_key" "$ssh_dir/known_hosts"
+          unset DIO_DEPLOY_KEY DIO_DEPLOY_KNOWN_HOSTS
+
+          {
+            printf '%s\n' "$GITHUB_SHA"
+            docker image save "dio-website:${GITHUB_SHA}" | gzip -1
+          } | ssh -F /dev/null -T -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o IdentityAgent=none -o StrictHostKeyChecking=yes \
+            -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o GlobalKnownHostsFile=/dev/null \
+            -i "$ssh_dir/deploy_key" -p "${DIO_DEPLOY_PORT:-22}" -l dio-deploy -- "$DIO_DEPLOY_HOST"
