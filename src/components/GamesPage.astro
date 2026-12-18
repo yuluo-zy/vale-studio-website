@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SeasonGallery from '../components/SeasonGallery.astro';
+import type { Locale } from '../config/site';
+import { getTranslations, localizedPath } from '../i18n/utils';
+import studioAtelier from '../assets/images/studio-atelier.jpg';
+import voxelHorizon from '../assets/images/voxel-future-worlds.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const currentPath = localizedPath('/games', locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.games.metaTitle}
+  description={t.games.metaDescription}
+  currentPath={currentPath}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 lg:px-8">
+    <div class="max-w-3xl" data-reveal>
+      <p class="font-pixel text-[11px] tracking-wider text-cyan-glacier">
+        {t.games.eyebrow}
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold tracking-tight text-obsidian sm:text-5xl">
+        {t.games.title}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-slate-muted sm:text-lg">{t.games.lead}</p>
+    </div>
+
+    <!-- Flagship Title Showcase -->
+    <div class="voxel-glass mt-10 overflow-hidden p-2" data-reveal>
+      <div class="grid items-center gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <Image
+            src={studioAtelier}
+            alt={t.games.flagshipImageAlt}
+            widths={[640, 1024, 1440]}
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            loading="eager"
+            class="aspect-16/10 w-full rounded-[2px] object-cover"
+          />
+        </div>
+        <div class="p-5 sm:p-8 lg:col-span-5">
+          <span class="font-pixel inline-block rounded-[3px] border border-cyan-glacier/30 bg-ice px-2.5 py-1 text-[10px] text-cyan-glacier">
+            {t.games.flagshipBadge}
+          </span>
+          <h2 class="font-display mt-4 text-3xl font-bold text-obsidian">
+            {t.games.flagshipTitle}
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-muted sm:text-base">
+            {t.games.flagshipLead}
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href={localizedPath('/support', locale)} class="voxel-btn-primary px-4 py-2.5 text-sm font-semibold">
+              {t.games.flagshipActions.support}
+            </a>
+            <a href={localizedPath('/privacy', locale)} class="voxel-btn-ghost px-4 py-2.5 text-sm font-semibold">
+              {t.games.flagshipActions.privacy}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-2 grid gap-2 border-t border-obsidian/10 pt-2 md:grid-cols-3">
+        {
+          t.games.flagshipHighlights.map((item) => (
+            <div class="rounded-[2px] bg-white/60 p-5">
+              <h3 class="font-display text-base font-bold text-obsidian">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-muted">{item.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Vale Seasonal Gallery -->
+  <SeasonGallery locale={locale} />
+
+  <!-- Studio R&D / Future Exploration -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <p class="font-pixel text-[11px] tracking-wider text-indigo-prism">
+      {t.games.pipelineSectionTitle}
+    </p>
+    <div class="voxel-glass-tint mt-4 overflow-hidden p-2" data-reveal>
+      <div class="grid items-center lg:grid-cols-12">
+        <div class="p-6 sm:p-8 lg:col-span-6">
+          <span class="font-pixel inline-block rounded-[3px] border border-indigo-prism/25 bg-white/80 px-2.5 py-1 text-[10px] text-indigo-prism">
+            {t.games.futureCard.badge}
+          </span>
+          <h2 class="font-display mt-4 text-2xl font-bold text-obsidian sm:text-3xl">
+            {t.games.futureCard.title}
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-muted sm:text-base">
+            {t.games.futureCard.body}
+          </p>
+          <div class="mt-6">
+            <a href={localizedPath('/contact', locale)} class="voxel-btn-ghost px-4 py-2.5 text-sm font-semibold">
+              {t.games.futureCard.cta}
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <Image
+            src={voxelHorizon}
+            alt={t.home.futureWork.imageAlt}
+            widths={[640, 1024]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            class="aspect-16/10 w-full rounded-[2px] object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

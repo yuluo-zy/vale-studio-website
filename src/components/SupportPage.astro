@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyEmailButton from '../components/CopyEmailButton.astro';
+import type { Locale } from '../config/site';
+import { siteConfig } from '../config/site';
+import { getTranslations, localizedPath } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const currentPath = localizedPath('/support', locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.support.metaTitle}
+  description={t.support.metaDescription}
+  currentPath={currentPath}
+>
+  <section class="mx-auto max-w-4xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16 lg:px-8">
+    <p class="font-pixel text-[11px] tracking-wider text-cyan-glacier">
+      {t.support.eyebrow}
+    </p>
+    <h1 class="font-display mt-3 text-3xl font-bold tracking-tight text-obsidian sm:text-5xl">
+      {t.support.title}
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-muted sm:text-lg">{t.support.lead}</p>
+
+    <!-- System Requirements -->
+    <div class="mt-12">
+      <h2 class="font-display text-2xl font-bold text-obsidian">{t.support.reqTitle}</h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        {
+          t.support.requirements.map((req) => (
+            <div class="voxel-glass p-6">
+              <h3 class="font-display text-lg font-bold text-obsidian">{req.platform}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-muted">{req.specs}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="mt-14">
+      <h2 class="font-display text-2xl font-bold text-obsidian">{t.support.faqTitle}</h2>
+      <div class="mt-4 space-y-3">
+        {
+          t.support.faqs.map((faq) => (
+            <details class="voxel-glass group p-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-obsidian">
+                <span>{faq.q}</span>
+                <span
+                  class="font-pixel text-base text-cyan-glacier transition-transform group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 border-t border-obsidian/10 pt-3 text-sm leading-relaxed text-slate-muted">
+                {faq.a}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Account Deletion & Data Rights -->
+    <div class="voxel-glass-tint mt-14 p-6 sm:p-8">
+      <h2 class="font-display text-2xl font-bold text-obsidian">{t.support.deletionTitle}</h2>
+      <ul class="mt-4 space-y-3 text-sm leading-relaxed text-obsidian/90">
+        {
+          t.support.deletionSteps.map((step) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-cyan-glacier" aria-hidden="true" />
+              <span>{step}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Direct Support Card -->
+    <div class="voxel-glass mt-10 p-6 sm:p-8">
+      <h2 class="font-display text-xl font-bold text-obsidian">{t.support.contactCardTitle}</h2>
+      <p class="mt-2 text-sm text-slate-muted">{t.support.contactCardBody}</p>
+      <div class="mt-4">
+        <CopyEmailButton
+          email={siteConfig.company.emails.support}
+          locale={locale}
+          subject="Project Vale Support Request"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

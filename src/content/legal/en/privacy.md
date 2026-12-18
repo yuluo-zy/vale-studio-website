@@ -1,0 +1,63 @@
+---
+title: Privacy Policy
+subtitle: How we handle personal data, cloud saves, and your privacy rights.
+lastUpdated: "2026-12-18 (Draft Baseline)"
+locale: en
+docType: privacy
+---
+
+> **Notice on Pending Corporate Details:** Official company legal name, registered address, privacy email address, and regional representative contacts are maintained centrally in our site configuration and will be published prior to formal launch and App Store submission.
+
+## 1. Scope & Data Controller
+
+This Privacy Policy describes how the studio operating **Project Vale** ("we", "our", or "us") collects, uses, stores, and deletes personal data when you visit our website or use our software applications on macOS, iOS, and iPadOS.
+
+- **Website Privacy:** This static website does **not** set advertising cookies, does **not** run third-party behavioral analytics, and does **not** track visitors across websites.
+- **Offline-First Principle:** You can launch and enjoy local diorama building in Project Vale completely offline without creating an account.
+
+## 2. Information We Collect (When You Choose Online Features)
+
+We collect only the minimum data necessary to operate optional online capabilities:
+
+1. **Account & Authentication Data:** If you register an optional account or sign in via **Sign in with Apple**, we process your email address (including Apple Private Relay addresses such as `privaterelay.appleid.com`), a secure authentication identifier, and hashed credential or session tokens.
+2. **Cloud Saves & Building Content:** When you enable cloud synchronization, we store your Save V2 project files, creation metadata, and optional thumbnails so you can restore or continue builds across your devices.
+3. **Private Friend Visits & Safety Reports:** If you use private friend-code visits or daily theme previews, we process your chosen display nickname, friend relationships, block lists, and any abuse/UGC reports you submit. Project Vale does not operate an open public social feed.
+4. **Minimal Diagnostics & Security Logs:** Our backend servers maintain short-lived technical logs (such as request timestamps, error codes, and rate-limiting IP hashes) solely to ensure service availability, prevent abuse, and diagnose crashes. We do not collect IDFA or cross-app tracking identifiers.
+
+## 3. How We Use Information
+
+We use the data above strictly to:
+
+- Authenticate your session and protect your account against unauthorized access;
+- Sync and back up your cloud saves across macOS, iOS, and iPadOS;
+- Deliver private friend-code visits and moderate reported content for community safety;
+- Comply with applicable legal obligations, App Store rules, and security incident response.
+
+We **never** sell your personal information and **never** use your gameplay creations or personal data to train third-party advertising profiles.
+
+## 4. Data Retention & Account Deletion
+
+- **Active Accounts:** Account profile and cloud save data are retained while your account remains active.
+- **Permanent Account Deletion:** In accordance with Apple App Store Review Guidelines (5.1.1(v)), you may permanently delete your account at any time inside the application via **Pause → Account → Account Settings → Delete Account**. Confirming deletion immediately revokes active sessions (including Sign in with Apple token revocation where applicable), deletes cloud save files, and removes or anonymizes associated personal identifiers.
+- **Email Fallback:** Once official contact channels are published on our Contact page, you may also request account deletion or data export by writing from your registered email address.
+
+## 5. Third-Party Processors & International Transfers
+
+To deliver optional online features, we rely on vetted infrastructure providers (such as cloud compute, relational databases, object storage, and transactional verification email delivery) bound by Data Processing Agreements (DPAs). Where personal data is transferred across borders (for example from the EEA/UK), appropriate safeguards such as Standard Contractual Clauses (SCCs) or the UK International Data Transfer Addendum (IDTA) are applied.
+
+## 6. Children's Privacy
+
+Project Vale is not designed to knowingly collect personal data from children below the applicable digital age of consent without verifiable parental authorization. If we learn that personal data of a minor has been collected without required consent, we will delete it promptly.
+
+## 7. Your Regional Privacy Rights
+
+Depending on your jurisdiction (including **EU/UK GDPR**, **California CCPA/CPRA**, **Japan APPI**, **Korea PIPA**, and **Brazil LGPD**), you have the right to:
+
+- Request access to, correction of, or a portable copy of your personal data;
+- Request erasure of your account and personal data;
+- Withdraw consent or object to certain processing activities;
+- Lodge a complaint with your local data protection supervisory authority.
+
+## 8. Changes to This Policy
+
+We may update this Privacy Policy as our software evolves or legal requirements change. Material updates will be reflected by updating the **Last Updated** date at the top of this page and within the application where required.

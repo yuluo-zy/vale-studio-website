@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyEmailButton from '../components/CopyEmailButton.astro';
+import type { Locale } from '../config/site';
+import { siteConfig } from '../config/site';
+import { getTranslations, localizedPath } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const currentPath = localizedPath('/careers', locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.careers.metaTitle}
+  description={t.careers.metaDescription}
+  currentPath={currentPath}
+>
+  <section class="mx-auto max-w-5xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16 lg:px-8">
+    <div class="max-w-3xl" data-reveal>
+      <p class="font-pixel text-[11px] tracking-wider text-mint-crystal">
+        {t.careers.eyebrow}
+      </p>
+      <h1 class="font-display mt-3 text-4xl font-bold tracking-tight text-obsidian sm:text-5xl">
+        {t.careers.title}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-slate-muted sm:text-lg">{t.careers.lead}</p>
+    </div>
+
+    <!-- How We Work -->
+    <div class="mt-14" data-reveal>
+      <h2 class="font-display text-2xl font-bold text-obsidian">{t.careers.howWeWorkTitle}</h2>
+      <div class="mt-5 grid gap-5 md:grid-cols-3">
+        {
+          t.careers.howWeWork.map((item) => (
+            <article class="voxel-glass voxel-tilt p-6">
+              <h3 class="font-display text-lg font-bold text-obsidian">{item.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-muted">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Core Studio Disciplines -->
+    <div class="mt-14" data-reveal>
+      <h2 class="font-display text-2xl font-bold text-obsidian">{t.careers.disciplinesTitle}</h2>
+      <div class="voxel-glass mt-5 divide-y divide-obsidian/10">
+        {
+          t.careers.disciplines.map((d) => (
+            <div class="grid gap-2 p-5 sm:grid-cols-12 sm:items-center sm:gap-4">
+              <h3 class="font-display text-base font-bold text-obsidian sm:col-span-4">{d.name}</h3>
+              <p class="text-sm leading-relaxed text-slate-muted sm:col-span-8">{d.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Open Portfolio Submission -->
+    <div class="voxel-glass-tint mt-14 p-6 sm:p-8" data-reveal>
+      <h2 class="font-display text-2xl font-bold text-obsidian">{t.careers.openDoorTitle}</h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-muted sm:text-base">
+        {t.careers.openDoorBody}
+      </p>
+      <div class="mt-5">
+        <CopyEmailButton
+          email={siteConfig.company.emails.careers}
+          locale={locale}
+          subject="Portfolio / Studio Introduction"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

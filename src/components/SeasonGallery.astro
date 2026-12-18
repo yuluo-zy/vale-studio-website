@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../config/site';
+import { getTranslations } from '../i18n/utils';
+import springImg from '../assets/images/studio-craft.jpg';
+import courtyardImg from '../assets/images/feature-building.jpg';
+import autumnImg from '../assets/images/feature-seasons.jpg';
+import winterImg from '../assets/images/feature-winter.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const imagesById = {
+  spring: springImg,
+  courtyard: courtyardImg,
+  autumn: autumnImg,
+  winter: winterImg,
+} as const;
+
+const seasonCards = t.games.seasons.map((item) => ({
+  ...item,
+  image: imagesById[item.id as keyof typeof imagesById],
+}));
+---
+
+<section class="border-y border-obsidian/10 bg-ice/55 py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="font-pixel text-[11px] tracking-wider text-cyan-glacier">
+          {t.games.galleryEyebrow}
+        </p>
+        <h2 class="font-display mt-2 text-3xl font-bold tracking-tight text-obsidian sm:text-4xl">
+          {t.games.galleryTitle}
+        </h2>
+        <p class="mt-3 text-base text-slate-muted">{t.games.galleryLead}</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label={t.games.galleryTitle}>
+        {
+          seasonCards.map((item, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-season-tab={item.id}
+              class:list={[
+                'season-tab cursor-pointer rounded-[3px] border px-3.5 py-2 text-xs font-semibold transition sm:text-sm',
+                idx === 0
+                  ? 'border-obsidian bg-obsidian text-white shadow-[3px_3px_0_rgba(2,132,199,0.45)]'
+                  : 'border-obsidian/15 bg-white/80 text-obsidian hover:border-cyan-glacier',
+              ]}
+            >
+              {item.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-8">
+      {
+        seasonCards.map((item, idx) => (
+          <div
+            role="tabpanel"
+            data-season-panel={item.id}
+            class:list={['season-panel voxel-glass overflow-hidden p-2', idx !== 0 && 'hidden']}
+          >
+            <div class="grid items-center lg:grid-cols-12">
+              <div class="lg:col-span-8">
+                <Image
+                  src={item.image}
+                  alt={item.description}
+                  widths={[640, 1024, 1440]}
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  class="aspect-16/10 w-full rounded-[2px] object-cover"
+                />
+              </div>
+              <div class="p-6 sm:p-8 lg:col-span-4">
+                <span class="font-pixel inline-block rounded-[3px] border border-cyan-glacier/25 bg-ice px-2.5 py-1 text-[10px] text-cyan-glacier">
+                  {item.label}
+                </span>
+                <h3 class="font-display mt-4 text-2xl font-bold text-obsidian">{item.title}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-muted sm:text-base">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const tabs = document.querySelectorAll('.season-tab');
+    const panels = document.querySelectorAll('.season-panel');
+    if (!tabs.length || !panels.length) return;
+
+    const activeCls = ['border-obsidian', 'bg-obsidian', 'text-white', 'shadow-[3px_3px_0_rgba(2,132,199,0.45)]'];
+    const idleCls = ['border-obsidian/15', 'bg-white/80', 'text-obsidian'];
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('data-season-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          activeCls.forEach((c) => t.classList.toggle(c, active));
+          idleCls.forEach((c) => t.classList.toggle(c, !active));
+        });
+        panels.forEach((p) => {
+          const match = p.getAttribute('data-season-panel') === targetId;
+          p.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyEmailButton from '../components/CopyEmailButton.astro';
+import type { Locale } from '../config/site';
+import { formatField, siteConfig } from '../config/site';
+import { getTranslations, localizedPath } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const currentPath = localizedPath('/contact', locale);
+
+const entityState = formatField(
+  locale === 'zh' ? siteConfig.company.legalNameZh : siteConfig.company.legalNameEn,
+  locale,
+);
+const addressState = formatField(
+  locale === 'zh' ? siteConfig.company.addressZh : siteConfig.company.addressEn,
+  locale,
+);
+const phoneState = formatField(siteConfig.company.phone, locale);
+const hoursState = formatField(
+  locale === 'zh' ? siteConfig.company.workingHoursZh : siteConfig.company.workingHoursEn,
+  locale,
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.contact.metaTitle}
+  description={t.contact.metaDescription}
+  currentPath={currentPath}
+>
+  <section class="mx-auto max-w-5xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16 lg:px-8">
+    <p class="font-pixel text-[11px] tracking-wider text-cyan-glacier">
+      {t.contact.eyebrow}
+    </p>
+    <h1 class="font-display mt-3 text-3xl font-bold tracking-tight text-obsidian sm:text-5xl">
+      {t.contact.title}
+    </h1>
+    <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-muted sm:text-lg">{t.contact.lead}</p>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {
+        t.contact.channels.map((channel) => {
+          const emailValue =
+            siteConfig.company.emails[channel.key as keyof typeof siteConfig.company.emails];
+          return (
+            <article class="voxel-glass voxel-tilt flex flex-col justify-between p-6">
+              <div>
+                <h2 class="font-display text-xl font-bold text-obsidian">{channel.title}</h2>
+                <p class="mt-2 text-sm leading-relaxed text-slate-muted">{channel.description}</p>
+              </div>
+              <div class="mt-5 border-t border-obsidian/10 pt-4">
+                <CopyEmailButton email={emailValue} locale={locale} />
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <div class="voxel-glass mt-10 p-6 sm:p-8">
+      <h2 class="font-display text-2xl font-bold text-obsidian">{t.contact.officeTitle}</h2>
+      <dl class="mt-6 grid gap-6 sm:grid-cols-2">
+        <div>
+          <dt class="font-pixel text-[10px] tracking-wider text-slate-muted uppercase">
+            {t.contact.entityLabel}
+          </dt>
+          <dd class="mt-1.5 text-sm text-obsidian">
+            {entityState.filled ? entityState.text : <span class="text-slate-muted italic">{entityState.text}</span>}
+          </dd>
+        </div>
+        <div>
+          <dt class="font-pixel text-[10px] tracking-wider text-slate-muted uppercase">
+            {t.contact.phoneLabel}
+          </dt>
+          <dd class="mt-1.5 text-sm text-obsidian">
+            {
+              phoneState.filled ? (
+                <a href={`tel:${phoneState.text.replace(/\s+/g, '')}`} class="hover:text-cyan-glacier">
+                  {phoneState.text}
+                </a>
+              ) : (
+                <span class="text-slate-muted italic">{phoneState.text}</span>
+              )
+            }
+          </dd>
+        </div>
+        <div>
+          <dt class="font-pixel text-[10px] tracking-wider text-slate-muted uppercase">
+            {t.contact.addressLabel}
+          </dt>
+          <dd class="mt-1.5 text-sm text-obsidian">
+            {addressState.filled ? addressState.text : <span class="text-slate-muted italic">{addressState.text}</span>}
+          </dd>
+        </div>
+        <div>
+          <dt class="font-pixel text-[10px] tracking-wider text-slate-muted uppercase">
+            {t.contact.hoursLabel}
+          </dt>
+          <dd class="mt-1.5 text-sm text-obsidian">
+            {hoursState.filled ? hoursState.text : <span class="text-slate-muted italic">{hoursState.text}</span>}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,292 @@
+@import "tailwindcss";
+@import "@fontsource/silkscreen/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+
+@theme {
+  --font-pixel: "Silkscreen", "IBM Plex Mono", monospace;
+  --font-display: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+
+  --color-alabaster: #f4f7fb;
+  --color-ice: #ebf0f8;
+  --color-obsidian: #101522;
+  --color-slate-muted: #515d73;
+  --color-cyan-glacier: #0284c7;
+  --color-cyan-bright: #38bdf8;
+  --color-indigo-prism: #4f46e5;
+  --color-mint-crystal: #059669;
+  --color-amber-core: #d97706;
+  --color-pixel-line: rgba(16, 21, 34, 0.1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-alabaster);
+  color: var(--color-obsidian);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Architectural pixel coordinate grid */
+.voxel-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(16, 21, 34, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 21, 34, 0.038) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* 3D Translucent Glass Voxel Panel */
+.voxel-glass {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 1px 0 0 rgba(255, 255, 255, 0.85),
+    6px 6px 0 rgba(16, 21, 34, 0.06),
+    0 20px 44px -20px rgba(15, 23, 42, 0.14);
+}
+
+.voxel-glass-tint {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(240, 249, 255, 0.78) 0%,
+    rgba(238, 242, 255, 0.62) 100%
+  );
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    6px 6px 0 rgba(79, 70, 229, 0.07),
+    0 18px 36px -18px rgba(2, 132, 199, 0.16);
+}
+
+/* Pointer-reactive optical sheen on interactive voxel cards */
+.voxel-tilt {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease;
+}
+
+.voxel-tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.16),
+    rgba(99, 102, 241, 0.06) 45%,
+    transparent 70%
+  );
+}
+
+.voxel-tilt:hover {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    8px 8px 0 rgba(2, 132, 199, 0.11),
+    0 24px 48px -20px rgba(15, 23, 42, 0.18);
+}
+
+.voxel-tilt:hover::after {
+  opacity: 1;
+}
+
+/* Tactile 3D Stepped Pixel Buttons */
+.voxel-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 3px;
+  background-color: var(--color-obsidian);
+  color: #ffffff;
+  border: 1px solid var(--color-obsidian);
+  box-shadow: 4px 4px 0 rgba(2, 132, 199, 0.45);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease;
+}
+
+.voxel-btn-primary:hover {
+  transform: translate(-1px, -1px);
+  background-color: #182136;
+  box-shadow: 5px 5px 0 rgba(2, 132, 199, 0.6);
+}
+
+.voxel-btn-primary:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 rgba(2, 132, 199, 0.45);
+}
+
+.voxel-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  color: var(--color-obsidian);
+  border: 1px solid rgba(16, 21, 34, 0.16);
+  box-shadow: 4px 4px 0 rgba(16, 21, 34, 0.08);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease;
+}
+
+.voxel-btn-ghost:hover {
+  transform: translate(-1px, -1px);
+  border-color: var(--color-cyan-glacier);
+  box-shadow: 5px 5px 0 rgba(2, 132, 199, 0.16);
+}
+
+.voxel-btn-ghost:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 rgba(16, 21, 34, 0.08);
+}
+
+/* Scroll-triggered & hero entrance motion */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .voxel-tilt,
+  .voxel-btn-primary,
+  .voxel-btn-ghost {
+    transition: none !important;
+  }
+}
+
+/* Readable legal typography for Privacy Policy and Terms */
+.legal-prose {
+  color: var(--color-obsidian);
+  line-height: 1.78;
+  font-size: 1rem;
+}
+
+.legal-prose > blockquote {
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.25rem;
+  background: rgba(240, 249, 255, 0.78);
+  border-left: 3px solid var(--color-cyan-glacier);
+  border-radius: 3px;
+  color: var(--color-obsidian);
+  font-size: 0.9375rem;
+}
+
+.legal-prose > blockquote p {
+  margin: 0;
+}
+
+.legal-prose h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(16, 21, 34, 0.1);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-obsidian);
+}
+
+.legal-prose p {
+  margin-bottom: 1rem;
+  color: #273043;
+}
+
+.legal-prose ul,
+.legal-prose ol {
+  margin: 0.75rem 0 1.25rem 1.4rem;
+  color: #273043;
+}
+
+.legal-prose ul {
+  list-style-type: disc;
+}
+
+.legal-prose ol {
+  list-style-type: decimal;
+}
+
+.legal-prose li {
+  margin-bottom: 0.45rem;
+  padding-left: 0.25rem;
+}
+
+.legal-prose code {
+  padding: 0.12rem 0.38rem;
+  border-radius: 3px;
+  background-color: var(--color-ice);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.legal-prose strong {
+  color: var(--color-obsidian);
+  font-weight: 600;
+}

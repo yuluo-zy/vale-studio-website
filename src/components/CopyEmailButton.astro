@@ -1,0 +1,67 @@
+---
+import type { Locale } from '../config/site';
+import { formatField, hasValue } from '../config/site';
+import { getTranslations } from '../i18n/utils';
+
+interface Props {
+  email: string;
+  locale: Locale;
+  subject?: string;
+}
+
+const { email, locale, subject } = Astro.props;
+const t = getTranslations(locale);
+const state = formatField(email, locale);
+const mailtoHref = hasValue(email)
+  ? `mailto:${email.trim()}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`
+  : '';
+---
+
+{
+  state.filled ? (
+    <div class="flex flex-wrap items-center gap-2.5">
+      <a
+        href={mailtoHref}
+        class="voxel-btn-ghost px-3.5 py-2 text-sm font-medium"
+      >
+        <span class="font-mono">{state.text}</span>
+      </a>
+      <button
+        type="button"
+        data-copy-email={state.text}
+        data-copy-label={t.actions.copy}
+        data-copied-label={t.actions.copied}
+        class="copy-email-btn font-pixel cursor-pointer rounded-[3px] border border-obsidian/15 bg-white/80 px-3 py-2 text-[11px] text-obsidian transition hover:border-cyan-glacier hover:text-cyan-glacier"
+      >
+        {t.actions.copy}
+      </button>
+    </div>
+  ) : (
+    <span class="inline-flex items-center gap-2 rounded-[3px] border border-dashed border-cyan-glacier/40 bg-ice/80 px-3 py-1.5 text-xs font-medium text-slate-muted">
+      <span class="h-1.5 w-1.5 bg-cyan-glacier" aria-hidden="true" />
+      {state.text}
+    </span>
+  )
+}
+
+<script is:inline>
+  if (!window.__valeCopyBound) {
+    window.__valeCopyBound = true;
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest('.copy-email-btn');
+      if (!(btn instanceof HTMLButtonElement)) return;
+      const value = btn.getAttribute('data-copy-email');
+      if (!value || !navigator.clipboard) return;
+      navigator.clipboard.writeText(value).then(() => {
+        const original = btn.getAttribute('data-copy-label') || 'Copy';
+        const copied = btn.getAttribute('data-copied-label') || 'Copied';
+        btn.textContent = copied;
+        window.setTimeout(() => {
+          btn.textContent = original;
+        }, 1800);
+      });
+    });
+  }
+</script>

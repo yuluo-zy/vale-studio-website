@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTranslations, localizedPath } from '../i18n/utils';
+
+const t = getTranslations('en');
+---
+
+<BaseLayout
+  locale="en"
+  title={t.notFound.metaTitle}
+  description={t.notFound.body}
+  currentPath="/404"
+>
+  <section class="mx-auto flex max-w-2xl flex-col items-center px-4 py-24 text-center sm:px-6">
+    <div class="voxel-glass px-8 py-12">
+      <p class="font-display text-4xl font-bold text-obsidian sm:text-5xl">{t.notFound.title}</p>
+      <p class="mt-4 text-base text-slate-muted">{t.notFound.body}</p>
+      <a href={localizedPath('/', 'en')} class="voxel-btn-primary mt-8 px-5 py-3 text-sm font-semibold">
+        {t.notFound.cta}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

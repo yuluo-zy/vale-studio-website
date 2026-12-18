@@ -1,0 +1,161 @@
+---
+import BrandMark from './BrandMark.astro';
+import type { Locale } from '../config/site';
+import {
+  formatField,
+  getEntityDisplayName,
+  hasValue,
+  siteConfig,
+} from '../config/site';
+import { getTranslations, localizedPath } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const entityName = formatField(
+  locale === 'zh' ? siteConfig.company.legalNameZh : siteConfig.company.legalNameEn,
+  locale,
+);
+const address = formatField(
+  locale === 'zh' ? siteConfig.company.addressZh : siteConfig.company.addressEn,
+  locale,
+);
+const phone = formatField(siteConfig.company.phone, locale);
+const contactEmail = formatField(siteConfig.company.emails.contact, locale);
+const displayEntity = getEntityDisplayName(locale);
+const hasIcp = hasValue(siteConfig.company.icpNumber);
+---
+
+<footer class="border-t border-obsidian/10 bg-white/55 backdrop-blur-md">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-6">
+        <div class="flex items-center gap-3">
+          <BrandMark class="h-9 w-9" />
+          <div>
+            <p class="font-display text-base font-bold text-obsidian">{displayEntity}</p>
+            <p class="text-xs text-slate-muted">
+              {locale === 'zh' ? siteConfig.brand.taglineZh : siteConfig.brand.taglineEn}
+            </p>
+          </div>
+        </div>
+
+        <dl class="mt-5 space-y-2 text-sm text-obsidian/85">
+          <div class="flex flex-wrap gap-x-2">
+            <dt class="font-medium text-slate-muted">{t.footer.entityLabel}:</dt>
+            <dd class:list={[!entityName.filled && 'text-slate-muted italic']}>{entityName.text}</dd>
+          </div>
+          <div class="flex flex-wrap gap-x-2">
+            <dt class="font-medium text-slate-muted">{t.footer.addressLabel}:</dt>
+            <dd class:list={[!address.filled && 'text-slate-muted italic']}>{address.text}</dd>
+          </div>
+          <div class="flex flex-wrap gap-x-2">
+            <dt class="font-medium text-slate-muted">{t.footer.phoneLabel}:</dt>
+            <dd>
+              {
+                phone.filled ? (
+                  <a href={`tel:${phone.text.replace(/\s+/g, '')}`} class="hover:text-cyan-glacier">
+                    {phone.text}
+                  </a>
+                ) : (
+                  <span class="text-slate-muted italic">{phone.text}</span>
+                )
+              }
+            </dd>
+          </div>
+          <div class="flex flex-wrap gap-x-2">
+            <dt class="font-medium text-slate-muted">{t.footer.emailLabel}:</dt>
+            <dd>
+              {
+                contactEmail.filled ? (
+                  <a href={`mailto:${contactEmail.text}`} class="hover:text-cyan-glacier">
+                    {contactEmail.text}
+                  </a>
+                ) : (
+                  <span class="text-slate-muted italic">{contactEmail.text}</span>
+                )
+              }
+            </dd>
+          </div>
+          {
+            hasIcp && (
+              <div class="flex flex-wrap gap-x-2">
+                <dt class="font-medium text-slate-muted">{t.footer.icpLabel}:</dt>
+                <dd>{siteConfig.company.icpNumber}</dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+
+      <div class="md:col-span-3">
+        <h2 class="font-pixel text-[11px] tracking-wider text-slate-muted uppercase">
+          {t.footer.companyHeading}
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href={localizedPath('/', locale)} class="text-obsidian/85 hover:text-cyan-glacier">
+              {t.nav.home}
+            </a>
+          </li>
+          <li>
+            <a href={localizedPath('/games', locale)} class="text-obsidian/85 hover:text-cyan-glacier">
+              {t.nav.games}
+            </a>
+          </li>
+          <li>
+            <a href={localizedPath('/about', locale)} class="text-obsidian/85 hover:text-cyan-glacier">
+              {t.nav.about}
+            </a>
+          </li>
+          <li>
+            <a href={localizedPath('/careers', locale)} class="text-obsidian/85 hover:text-cyan-glacier">
+              {t.nav.careers}
+            </a>
+          </li>
+          <li>
+            <a href={localizedPath('/contact', locale)} class="text-obsidian/85 hover:text-cyan-glacier">
+              {t.nav.contact}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <h2 class="font-pixel text-[11px] tracking-wider text-slate-muted uppercase">
+          {t.footer.legalHeading}
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href={localizedPath('/support', locale)} class="text-obsidian/85 hover:text-cyan-glacier">
+              {t.nav.support}
+            </a>
+          </li>
+          <li>
+            <a href={localizedPath('/privacy', locale)} class="text-obsidian/85 hover:text-cyan-glacier">
+              {t.nav.privacy}
+            </a>
+          </li>
+          <li>
+            <a href={localizedPath('/terms', locale)} class="text-obsidian/85 hover:text-cyan-glacier">
+              {t.nav.terms}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-2 border-t border-obsidian/10 pt-6 text-xs text-slate-muted sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>
+        © {siteConfig.brand.copyrightYear} {displayEntity}. {t.footer.rights}
+      </p>
+      <p class="font-mono">{t.footer.noTrackersNote}</p>
+    </div>
+  </div>
+</footer>
