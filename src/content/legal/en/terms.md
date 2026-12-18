@@ -1,12 +1,12 @@
 ---
 title: Terms of Service & EULA
 subtitle: License terms, acceptable use, and service guidelines for Project Vale.
-lastUpdated: "2026-12-18 (Draft Baseline)"
+lastUpdated: "2026-12-18"
 locale: en
 docType: terms
 ---
 
-> **Notice on Pending Corporate Details:** Official company legal name, governing jurisdiction, and formal legal contact details will be populated prior to commercial distribution.
+> **Operating Entity:** This software and website are provided and operated by **Shandong Hengyuanda Communications Technology Co., Ltd.** (Unified Social Credit Code: `91370105MA3QFCEY8P`; Registered Address: Room 203-5, 2/F, Building 22, Hualan Shuzhi Port, No. 568 Jiushui East Road, Licang District, Qingdao, Shandong, China). Official contact: `hengyuandatongxun@163.com`.
 
 ## 1. Acceptance of Terms
 
@@ -46,4 +46,4 @@ You may stop using the software at any time and permanently delete your online a
 
 ## 8. Governing Law & Contact
 
-Governing law and formal legal notice details will be specified upon finalization of the operating corporate entity in our centralized site configuration.
+These Terms are governed by and construed in accordance with the **Laws of the People's Republic of China**, without regard to conflict-of-law principles. For legal notices or questions regarding these Terms, please contact Shandong Hengyuanda Communications Technology Co., Ltd. at `hengyuandatongxun@163.com`.

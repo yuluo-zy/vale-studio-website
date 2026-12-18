@@ -1,12 +1,12 @@
 ---
 title: Privacy Policy
 subtitle: How we handle personal data, cloud saves, and your privacy rights.
-lastUpdated: "2026-12-18 (Draft Baseline)"
+lastUpdated: "2026-12-18"
 locale: en
 docType: privacy
 ---
 
-> **Notice on Pending Corporate Details:** Official company legal name, registered address, privacy email address, and regional representative contacts are maintained centrally in our site configuration and will be published prior to formal launch and App Store submission.
+> **Operating Entity:** This software and website are operated by **Shandong Hengyuanda Communications Technology Co., Ltd.** (Unified Social Credit Code: `91370105MA3QFCEY8P`; Registered Address: Room 203-5, 2/F, Building 22, Hualan Shuzhi Port, No. 568 Jiushui East Road, Licang District, Qingdao, Shandong, China). Privacy inquiries: `hengyuandatongxun@163.com`.
 
 ## 1. Scope & Data Controller
 
@@ -39,7 +39,7 @@ We **never** sell your personal information and **never** use your gameplay crea
 
 - **Active Accounts:** Account profile and cloud save data are retained while your account remains active.
 - **Permanent Account Deletion:** In accordance with Apple App Store Review Guidelines (5.1.1(v)), you may permanently delete your account at any time inside the application via **Pause → Account → Account Settings → Delete Account**. Confirming deletion immediately revokes active sessions (including Sign in with Apple token revocation where applicable), deletes cloud save files, and removes or anonymizes associated personal identifiers.
-- **Email Fallback:** Once official contact channels are published on our Contact page, you may also request account deletion or data export by writing from your registered email address.
+- **Email Fallback:** You may also request account deletion or data export by writing from your registered email address to `hengyuandatongxun@163.com`.
 
 ## 5. Third-Party Processors & International Transfers
 

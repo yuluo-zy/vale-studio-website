@@ -191,7 +191,7 @@ export const translations = {
       ],
       profileTitle: 'Official Corporate & Verification Profile',
       profileNote:
-        'Fields marked as pending will be populated with verified corporate registration details prior to D-U-N-S, Apple Developer Organization, and global storefront verification.',
+        'Verified corporate registration and official contact details for D-U-N-S, Apple Developer Organization, and global storefront verification. Remaining optional fields will be updated once issued.',
       fields: {
         legalName: 'Legal Entity Name',
         brandName: 'Studio / Brand Name',
@@ -552,7 +552,7 @@ export const translations = {
       ],
       profileTitle: '企业工商与官方核验信息表',
       profileNote:
-        '以下标记为“待企业信息确认后填写”的字段将在完成公司工商核定、域名与企业邮箱配置后统一填入，用于邓白氏（D-U-N-S）及 Apple 组织开发者账号核验。',
+        '以下为已核验公示的公司工商登记与官方联络信息，用于邓白氏（D-U-N-S）及 Apple 组织开发者账号核验；其余可选扩展字段将在取得对应编号或委任后补充更新。',
       fields: {
         legalName: '公司法定全称',
         brandName: '工作室 / 品牌名称',
