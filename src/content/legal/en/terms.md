@@ -1,7 +1,7 @@
 ---
 title: Terms of Service & EULA
-subtitle: License terms, acceptable use, and service guidelines for Project Vale.
-lastUpdated: "2026-12-18"
+subtitle: License terms, acceptable use, and service guidelines for Dewshire.
+lastUpdated: "2026-12-25"
 locale: en
 docType: terms
 ---
@@ -10,11 +10,11 @@ docType: terms
 
 ## 1. Acceptance of Terms
 
-By downloading, installing, or using **Project Vale** or visiting this website, you agree to be bound by these Terms of Service and End-User License Agreement ("Terms"). If you do not agree, do not install or use the software. If you downloaded the software from the Apple App Store or Mac App Store, Apple's standard Licensed Application End User License Agreement terms also apply where applicable.
+By downloading, installing, or using **Dewshire** or visiting this website, you agree to be bound by these Terms of Service and End-User License Agreement ("Terms"). If you do not agree, do not install or use the software. If you downloaded the software from the Apple App Store or Mac App Store, Apple's standard Licensed Application End User License Agreement terms also apply where applicable.
 
 ## 2. Limited Software License
 
-Subject to your compliance with these Terms, we grant you a personal, non-exclusive, non-transferable, revocable license to download and run Project Vale on Apple-branded devices that you own or control, as permitted by the App Store Usage Rules.
+Subject to your compliance with these Terms, we grant you a personal, non-exclusive, non-transferable, revocable license to download and run Dewshire on Apple-branded devices that you own or control, as permitted by the App Store Usage Rules.
 
 You may **not**:
 
@@ -30,7 +30,7 @@ You may **not**:
 
 ## 4. Intellectual Property
 
-All software code, rendering shaders, original 3D models, textures, audio assets, trademarks, and brand designs in Project Vale and on this website remain the property of our studio or our respective licensors and are protected by copyright and intellectual property laws.
+All software code, rendering shaders, original 3D models, textures, audio assets, trademarks, and brand designs in Dewshire and on this website remain the property of our studio or our respective licensors and are protected by copyright and intellectual property laws.
 
 ## 5. Online Availability & Disclaimers
 

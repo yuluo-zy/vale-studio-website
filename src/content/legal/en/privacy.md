@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 subtitle: How we handle personal data, cloud saves, and your privacy rights.
-lastUpdated: "2026-12-18"
+lastUpdated: "2026-12-25"
 locale: en
 docType: privacy
 ---
@@ -10,10 +10,10 @@ docType: privacy
 
 ## 1. Scope & Data Controller
 
-This Privacy Policy describes how the studio operating **Project Vale** ("we", "our", or "us") collects, uses, stores, and deletes personal data when you visit our website or use our software applications on macOS, iOS, and iPadOS.
+This Privacy Policy describes how **Starloom Studio** (operated by Shandong Hengyuanda Communications Technology Co., Ltd., "we", "our", or "us") operating **Dewshire** collects, uses, stores, and deletes personal data when you visit our website or use our software applications on macOS, iOS, and iPadOS.
 
 - **Website Privacy:** This static website does **not** set advertising cookies, does **not** run third-party behavioral analytics, and does **not** track visitors across websites.
-- **Offline-First Principle:** You can launch and enjoy local diorama building in Project Vale completely offline without creating an account.
+- **Offline-First Principle:** You can launch and enjoy local diorama building in Dewshire completely offline without creating an account.
 
 ## 2. Information We Collect (When You Choose Online Features)
 
@@ -21,7 +21,7 @@ We collect only the minimum data necessary to operate optional online capabiliti
 
 1. **Account & Authentication Data:** If you register an optional account or sign in via **Sign in with Apple**, we process your email address (including Apple Private Relay addresses such as `privaterelay.appleid.com`), a secure authentication identifier, and hashed credential or session tokens.
 2. **Cloud Saves & Building Content:** When you enable cloud synchronization, we store your Save V2 project files, creation metadata, and optional thumbnails so you can restore or continue builds across your devices.
-3. **Private Friend Visits & Safety Reports:** If you use private friend-code visits or daily theme previews, we process your chosen display nickname, friend relationships, block lists, and any abuse/UGC reports you submit. Project Vale does not operate an open public social feed.
+3. **Private Friend Visits & Safety Reports:** If you use private friend-code visits or daily theme previews, we process your chosen display nickname, friend relationships, block lists, and any abuse/UGC reports you submit. Dewshire does not operate an open public social feed.
 4. **Minimal Diagnostics & Security Logs:** Our backend servers maintain short-lived technical logs (such as request timestamps, error codes, and rate-limiting IP hashes) solely to ensure service availability, prevent abuse, and diagnose crashes. We do not collect IDFA or cross-app tracking identifiers.
 
 ## 3. How We Use Information
@@ -47,7 +47,7 @@ To deliver optional online features, we rely on vetted infrastructure providers 
 
 ## 6. Children's Privacy
 
-Project Vale is not designed to knowingly collect personal data from children below the applicable digital age of consent without verifiable parental authorization. If we learn that personal data of a minor has been collected without required consent, we will delete it promptly.
+Dewshire is not designed to knowingly collect personal data from children below the applicable digital age of consent without verifiable parental authorization. If we learn that personal data of a minor has been collected without required consent, we will delete it promptly.
 
 ## 7. Your Regional Privacy Rights
 

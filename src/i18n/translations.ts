@@ -19,13 +19,13 @@ export const translations = {
       menuClose: 'Close navigation menu',
     },
     home: {
-      metaTitle: 'Vale Studio — Independent Interactive Entertainment & Software Studio',
+      metaTitle: 'Starloom Studio — Independent Interactive Entertainment & Software Studio',
       metaDescription:
         'An independent game and interactive software studio dedicated to original IP, real-time rendering technology, and enduring cross-platform experiences.',
       heroTag: 'Independent Studio',
       heroTitle: 'Crafting enduring interactive experiences through engineering and artistry.',
       heroLead:
-        'Vale Studio is an independent game and interactive software company uniting engineers, designers, artists, and sound creators to build original worlds and responsive real-time technology.',
+        'Starloom Studio is an independent game and interactive software company uniting engineers, designers, artists, and sound creators to build original worlds and responsive real-time technology.',
       ctaAbout: 'About the Studio',
       ctaGames: 'Explore Our Games',
       canvasSeedLabel: 'VOXEL',
@@ -66,11 +66,11 @@ export const translations = {
       worksCtaAll: 'View Games Portfolio',
       featuredWork: {
         status: 'In Development · Flagship Title',
-        title: 'Project Vale',
+        title: 'Dewshire',
         summary:
           'A calm, gridless miniature diorama builder where players shape stone cottages, winding lanes, and quiet seasonal gardens at their own pace.',
         platforms: 'macOS · iOS & iPadOS',
-        cta: 'Discover Project Vale',
+        cta: 'Discover Dewshire',
         imageAlt: 'Sunlit miniature limestone cottages and arched stone bridge beside a calm pond',
       },
       futureWork: {
@@ -90,15 +90,15 @@ export const translations = {
       cultureCtaContact: 'Business Inquiries',
     },
     games: {
-      metaTitle: 'Games & Projects — Vale Studio',
+      metaTitle: 'Games & Projects — Starloom Studio',
       metaDescription:
-        'Explore original interactive titles and ongoing R&D projects developed by Vale Studio, featuring Project Vale.',
+        'Explore original interactive titles and ongoing R&D projects developed by Starloom Studio, featuring Dewshire.',
       eyebrow: 'Studio Portfolio',
       title: 'Games & Creative R&D',
       lead: 'Every project begins with a distinct interactive question and an original world built specifically to answer it.',
       flagshipBadge: 'In Development · Coming to Apple Platforms',
-      flagshipTitle: 'Project Vale',
-      flagshipImageAlt: 'Sunlit studio oak workbench displaying the handcrafted Project Vale miniature village scale model, brass compass, and material samples',
+      flagshipTitle: 'Dewshire',
+      flagshipImageAlt: 'Sunlit studio oak workbench displaying the handcrafted Dewshire miniature village scale model, brass compass, and material samples',
       flagshipLead:
         'A peaceful, gridless miniature building sandbox set in a warm countryside. Draw stone walls, join timber eaves, watch ivy climb naturally, and linger across shifting daylight without timers or combat.',
       flagshipHighlights: [
@@ -119,9 +119,9 @@ export const translations = {
         support: 'System Requirements & Support',
         privacy: 'Privacy Policy',
       },
-      galleryEyebrow: 'Visual Study · Project Vale',
+      galleryEyebrow: 'Visual Study · Dewshire',
       galleryTitle: 'Four atmospheres across the seasons.',
-      galleryLead: 'Switch between lighting and weather moods captured from Project Vale’s visual world.',
+      galleryLead: 'Switch between lighting and weather moods captured from Dewshire’s visual world.',
       seasons: [
         {
           id: 'spring',
@@ -156,20 +156,20 @@ export const translations = {
       futureCard: {
         badge: 'Studio R&D',
         title: 'Next-Generation Prototypes',
-        body: 'Alongside bringing Project Vale to players on macOS and iOS, our team actively experiments with new interactive genres, expressive real-time shaders, and cross-platform storytelling systems.',
+        body: 'Alongside bringing Dewshire to players on macOS and iOS, our team actively experiments with new interactive genres, expressive real-time shaders, and cross-platform storytelling systems.',
         cta: 'Collaborate With Us',
       },
     },
     about: {
-      metaTitle: 'About Us — Vale Studio',
+      metaTitle: 'About Us — Starloom Studio',
       metaDescription:
-        'Who we are, our studio philosophy, core values, business scope, and official corporate profile for Vale Studio.',
-      eyebrow: 'About Vale Studio',
+        'Who we are, our studio philosophy, core values, business scope, and official corporate profile for Starloom Studio.',
+      eyebrow: 'About Starloom Studio',
       title: 'An independent studio built for long-term creative autonomy.',
-      lead: 'Founded by engineers and artists who care deeply about how software feels to hold and explore, Vale Studio develops original interactive entertainment and real-time graphics technology.',
+      lead: 'Founded by engineers and artists who care deeply about how software feels to hold and explore, Starloom Studio develops original interactive entertainment and real-time graphics technology.',
       storyTitle: 'Why We Exist',
       storyBody:
-        'We started Vale Studio around a straightforward conviction: small, multidisciplinary teams produce the most memorable worlds when engineering and art evolve side by side. Owning our core technology and intellectual property lets us take creative risks without chasing short-term trends.',
+        'We started Starloom Studio around a straightforward conviction: small, multidisciplinary teams produce the most memorable worlds when engineering and art evolve side by side. Owning our core technology and intellectual property lets us take creative risks without chasing short-term trends.',
       valuesTitle: 'Studio Values',
       values: [
         {
@@ -191,7 +191,7 @@ export const translations = {
       ],
       profileTitle: 'Official Corporate & Verification Profile',
       profileNote:
-        'Vale Studio is an interactive software development studio operated by Shandong Hengyuanda Communications Technology Co., Ltd. Below are verified corporate registration and official contact details for D-U-N-S, Apple Developer Organization, and global storefront verification.',
+        'Starloom Studio is an interactive software development studio operated by Shandong Hengyuanda Communications Technology Co., Ltd. Below are verified corporate registration and official contact details for D-U-N-S, Apple Developer Organization, and global storefront verification.',
       fields: {
         legalName: 'Legal Entity Name',
         brandName: 'Studio / Brand Name',
@@ -210,9 +210,9 @@ export const translations = {
       },
     },
     careers: {
-      metaTitle: 'Careers — Vale Studio',
+      metaTitle: 'Careers — Starloom Studio',
       metaDescription:
-        'Life at Vale Studio, our engineering and artistic disciplines, and how to share your portfolio.',
+        'Life at Starloom Studio, our engineering and artistic disciplines, and how to share your portfolio.',
       eyebrow: 'Careers & Culture',
       title: 'Join a compact team where every voice shapes the world.',
       lead: 'We stay intentionally lean and senior-friendly, pairing technical depth with artistic curiosity across every discipline.',
@@ -259,7 +259,7 @@ export const translations = {
         'Even when specific openings are not listed, we are always glad to meet thoughtful engineers, artists, and sound designers. Send a link to your work or portfolio to our studio recruiting desk:',
     },
     support: {
-      metaTitle: 'Support & FAQ — Vale Studio',
+      metaTitle: 'Support & FAQ — Starloom Studio',
       metaDescription:
         'System requirements, troubleshooting, account deletion instructions, and official customer support channels.',
       eyebrow: 'Player & Technical Support',
@@ -279,7 +279,7 @@ export const translations = {
       faqTitle: 'Frequently Asked Questions',
       faqs: [
         {
-          q: 'Can I play Project Vale completely offline without creating an account?',
+          q: 'Can I play Dewshire completely offline without creating an account?',
           a: 'Yes. Local building, saving, and time-lapse playback work 100% offline. Creating an account is strictly optional and only needed if you choose to enable cloud saves or private friend-code visits.',
         },
         {
@@ -288,7 +288,7 @@ export const translations = {
         },
         {
           q: 'How do I report inappropriate content or block another user?',
-          a: 'Project Vale does not operate an open public social feed; private friend-code visits include built-in Report and Block actions directly in the visit and friends interface. You can also reach our Support email for urgent issues.',
+          a: 'Dewshire does not operate an open public social feed; private friend-code visits include built-in Report and Block actions directly in the visit and friends interface. You can also reach our Support email for urgent issues.',
         },
         {
           q: 'How do I submit a bug report or crash log?',
@@ -305,11 +305,11 @@ export const translations = {
         'For technical assistance, refund questions, or safety reports, please contact our support team directly:',
     },
     contact: {
-      metaTitle: 'Contact Us — Vale Studio',
+      metaTitle: 'Contact Us — Starloom Studio',
       metaDescription:
-        'Official business contact details, departmental email addresses, and corporate verification information for Vale Studio.',
+        'Official business contact details, departmental email addresses, and corporate verification information for Starloom Studio.',
       eyebrow: 'Official Channels',
-      title: 'Contact Vale Studio',
+      title: 'Contact Starloom Studio',
       lead: 'Pure static channels with direct corporate email links and zero third-party trackers. Choose the department that best matches your inquiry.',
       channels: [
         {
@@ -358,7 +358,7 @@ export const translations = {
       noTrackersNote: 'Static architecture · Zero cookies & zero third-party trackers',
     },
     notFound: {
-      metaTitle: 'Page Not Found — Vale Studio',
+      metaTitle: 'Page Not Found — Starloom Studio',
       title: '404 · Coordinate not found',
       body: 'The page you requested could not be found. It may have been moved or renamed.',
       cta: 'Return to Home',
@@ -386,13 +386,13 @@ export const translations = {
       menuClose: '关闭导航菜单',
     },
     home: {
-      metaTitle: '山谷工坊 Vale Studio — 独立游戏与互动软件研发工作室',
+      metaTitle: '星织工坊 Starloom Studio — 独立游戏与互动软件研发工作室',
       metaDescription:
-        '山谷工坊是一家专注于原创 IP、实时图形技术探索与跨平台互动体验的独立游戏与软件研发公司。',
+        '星织工坊是一家专注于原创 IP、实时图形技术探索与跨平台互动体验的独立游戏与软件研发公司。',
       heroTag: '独立游戏与软件工作室',
       heroTitle: '以技术匠心与艺术表达，创造历久弥新的原创互动体验。',
       heroLead:
-        '山谷工坊（Vale Studio）是一家独立的互动娱乐与软件研发工作室。我们汇聚工程师、设计师、美术与音频创作者，坚持自主研发与长期主义，为全球玩家带来细腻而富有生命力的跨平台作品。',
+        '星织工坊（Starloom Studio）是一家独立的互动娱乐与软件研发工作室。我们汇聚工程师、设计师、美术与音频创作者，坚持自主研发与长期主义，为全球玩家带来细腻而富有生命力的跨平台作品。',
       ctaAbout: '认识工作室',
       ctaGames: '浏览旗下作品',
       canvasSeedLabel: 'VOXEL',
@@ -433,7 +433,7 @@ export const translations = {
       worksCtaAll: '进入作品专栏',
       featuredWork: {
         status: '开发中 · 首个公开作品',
-        title: 'Project Vale',
+        title: '晨露小镇（Dewshire）',
         summary:
           '一款节奏舒缓的无网格微缩建造体验——自由勾勒石屋、庭院与四季小径，在光影与声景中按自己的步调构筑宁静聚落。',
         platforms: 'macOS · iOS & iPadOS',
@@ -457,14 +457,14 @@ export const translations = {
       cultureCtaContact: '商务与合作联络',
     },
     games: {
-      metaTitle: '作品与研发 — 山谷工坊 Vale Studio',
-      metaDescription: '浏览山谷工坊研发中的原创互动作品与技术探索项目，包括旗舰作品 Project Vale。',
+      metaTitle: '作品与研发 — 星织工坊 Starloom Studio',
+      metaDescription: '浏览星织工坊研发中的原创互动作品与技术探索项目，包括旗舰作品晨露小镇（Dewshire）。',
       eyebrow: '工作室作品集',
       title: '旗下作品与创意研发',
       lead: '每一部作品都源于一个独立的交互命题，并为此构建契合其气质的世界观与技术底座。',
       flagshipBadge: '研发中 · 面向 Apple 生态',
-      flagshipTitle: 'Project Vale',
-      flagshipImageAlt: '阳光照射下的工作室橡木工作台，桌面陈列 Project Vale 微缩聚落模型、黄铜圆规与材质样片',
+      flagshipTitle: '晨露小镇（Dewshire）',
+      flagshipImageAlt: '阳光照射下的工作室橡木工作台，桌面陈列晨露小镇（Dewshire）微缩聚落模型、黄铜圆规与材质样片',
       flagshipLead:
         '一款以轻松创造为核心的微缩世界建造游戏。没有战斗与倒计时，随手拉出墙体、拱门与青石小路，在昼夜流转与四季变换之间收获纯粹的建造乐趣。',
       flagshipHighlights: [
@@ -485,9 +485,9 @@ export const translations = {
         support: '查看兼容要求与支持',
         privacy: '查阅隐私政策',
       },
-      galleryEyebrow: '视觉氛围预览 · Project Vale',
+      galleryEyebrow: '视觉氛围预览 · 晨露小镇（Dewshire）',
       galleryTitle: '四季与时刻光影实景。',
-      galleryLead: '切换不同季节与时刻，预览 Project Vale 世界中的材质、色彩与大气氛围。',
+      galleryLead: '切换不同季节与时刻，预览晨露小镇（Dewshire）世界中的材质、色彩与大气氛围。',
       seasons: [
         {
           id: 'spring',
@@ -518,19 +518,19 @@ export const translations = {
       futureCard: {
         badge: 'Studio R&D',
         title: '探索下一代原创交互体验',
-        body: '在稳步推进 Project Vale 上线的同时，工作室持续面向新交互题材、程序化叙事与跨端实时图形进行原型验证。',
+        body: '在稳步推进晨露小镇（Dewshire）上线的同时，工作室持续面向新交互题材、程序化叙事与跨端实时图形进行原型验证。',
         cta: '与我们交流合作',
       },
     },
     about: {
-      metaTitle: '关于我们 — 山谷工坊 Vale Studio',
-      metaDescription: '了解山谷工坊的创业初心、价值观、业务范围与官方企业资质信息。',
-      eyebrow: '关于山谷工坊',
+      metaTitle: '关于我们 — 星织工坊 Starloom Studio',
+      metaDescription: '了解星织工坊的创业初心、价值观、业务范围与官方企业资质信息。',
+      eyebrow: '关于星织工坊',
       title: '一家为长期原创力而生的独立游戏公司。',
       lead: '由同样在意软件质感与体验细节的工程师和艺术创作者发起，专注原创游戏研发、实时图形技术与跨平台发行。',
       storyTitle: '我们的初心',
       storyBody:
-        '山谷工坊源于一个朴素的判断：当工程能力与艺术直觉从第一天起并肩演进时，小而精的团队同样能创造出令人长久铭记的作品。自主掌握核心技术与知识产权，让我们得以从容打磨真正想做的东西，而不必被短期风口裹挟。',
+        '星织工坊源于一个朴素的判断：当工程能力与艺术直觉从第一天起并肩演进时，小而精的团队同样能创造出令人长久铭记的作品。自主掌握核心技术与知识产权，让我们得以从容打磨真正想做的东西，而不必被短期风口裹挟。',
       valuesTitle: '工作室价值观',
       values: [
         {
@@ -552,7 +552,7 @@ export const translations = {
       ],
       profileTitle: '企业工商与官方核验信息表',
       profileNote:
-        '山谷工坊（Vale Studio）为山东恒源达通讯科技有限公司旗下互动娱乐与软件研发工作室。以下为已核验公示的公司工商登记与官方联络信息，用于邓白氏（D-U-N-S）及 Apple 组织开发者账号核验。',
+        '星织工坊（Starloom Studio）为山东恒源达通讯科技有限公司旗下互动娱乐与软件研发工作室。以下为已核验公示的公司工商登记与官方联络信息，用于邓白氏（D-U-N-S）及 Apple 组织开发者账号核验。',
       fields: {
         legalName: '公司法定全称',
         brandName: '工作室 / 品牌名称',
@@ -571,8 +571,8 @@ export const translations = {
       },
     },
     careers: {
-      metaTitle: '加入我们 — 山谷工坊 Vale Studio',
-      metaDescription: '了解山谷工坊的工作文化、专业方向与长期开放的作品集自荐通道。',
+      metaTitle: '加入我们 — 星织工坊 Starloom Studio',
+      metaDescription: '了解星织工坊的工作文化、专业方向与长期开放的作品集自荐通道。',
       eyebrow: '加入我们 · 团队文化',
       title: '在精干的团队里，让每一行代码与每一处笔触都算数。',
       lead: '我们保持小而强的团队结构，重视资深创作者的自主空间，也让不同学科的灵感直接碰撞。',
@@ -619,7 +619,7 @@ export const translations = {
         '即便当前未公布具体岗位，我们也随时期待认识优秀且志同道合的工程师、美术与音频创作者。欢迎将您的个人简介或作品集链接发送至招聘邮箱：',
     },
     support: {
-      metaTitle: '技术支持与常见问答 — 山谷工坊 Vale Studio',
+      metaTitle: '技术支持与常见问答 — 星织工坊 Starloom Studio',
       metaDescription: '系统与硬件要求、离线与云存档说明、账号注销流程及官方客服联络渠道。',
       eyebrow: '技术支持与帮助中心',
       title: '常见问答与设备兼容说明',
@@ -638,7 +638,7 @@ export const translations = {
       faqTitle: '常见问题解答',
       faqs: [
         {
-          q: '不注册或登录账号，可以完整游玩 Project Vale 吗？',
+          q: '不注册或登录账号，可以完整游玩晨露小镇（Dewshire）吗？',
           a: '可以。本地自由建造、保存存档与回放完全支持离线使用。仅在您需要开启跨设备云存档或私密好友码拜访时才需要登录账号。',
         },
         {
@@ -647,7 +647,7 @@ export const translations = {
         },
         {
           q: '遇到不当内容或骚扰行为如何举报或屏蔽？',
-          a: 'Project Vale 不设公开社交广场，仅支持私密好友码拜访；好友与拜访界面均内置举报与屏蔽按钮，您也可以通过下方技术支持邮箱向我们提交申诉。',
+          a: '晨露小镇（Dewshire）不设公开社交广场，仅支持私密好友码拜访；好友与拜访界面均内置举报与屏蔽按钮，您也可以通过下方技术支持邮箱向我们提交申诉。',
         },
         {
           q: '如何提交 Bug 反馈或崩溃日志？',
@@ -663,10 +663,10 @@ export const translations = {
       contactCardBody: '如需技术协助、合规咨询或安全举报，请直接联系我们的支持团队：',
     },
     contact: {
-      metaTitle: '联系我们 — 山谷工坊 Vale Studio',
-      metaDescription: '山谷工坊官方联系邮箱、企业核验电话、办公地址与服务时间说明。',
+      metaTitle: '联系我们 — 星织工坊 Starloom Studio',
+      metaDescription: '星织工坊官方联系邮箱、企业核验电话、办公地址与服务时间说明。',
       eyebrow: '官方联络渠道',
-      title: '联系山谷工坊',
+      title: '联系星织工坊',
       lead: '本站为纯静态企业官网，不设置第三方追踪表单。请按事务类型直接通过企业域名邮箱与我们联系。',
       channels: [
         {
@@ -714,7 +714,7 @@ export const translations = {
       noTrackersNote: '纯静态站点 · 零 Cookie 与第三方追踪脚本',
     },
     notFound: {
-      metaTitle: '页面未找到 — 山谷工坊 Vale Studio',
+      metaTitle: '页面未找到 — 星织工坊 Starloom Studio',
       title: '404 · 未找到该页面坐标',
       body: '您访问的页面不存在，或已被移动至新的路径。',
       cta: '返回官网首页',
