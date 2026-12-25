@@ -310,7 +310,7 @@ export const translations = {
         'Official business contact details, departmental email addresses, and corporate verification information for Starloom Studio.',
       eyebrow: 'Official Channels',
       title: 'Contact Starloom Studio',
-      lead: 'Pure static channels with direct corporate email links and zero third-party trackers. Choose the department that best matches your inquiry.',
+      lead: 'Pure static channels with direct official email links and zero third-party trackers. Choose the channel that best matches your inquiry.',
       channels: [
         {
           key: 'contact',
@@ -667,7 +667,7 @@ export const translations = {
       metaDescription: '星织工坊官方联系邮箱、企业核验电话、办公地址与服务时间说明。',
       eyebrow: '官方联络渠道',
       title: '联系星织工坊',
-      lead: '本站为纯静态企业官网，不设置第三方追踪表单。请按事务类型直接通过企业域名邮箱与我们联系。',
+      lead: '本站为纯静态企业官网，不设置第三方追踪表单。请按事务类型直接通过下方官方邮箱与我们联系。',
       channels: [
         {
           key: 'contact',

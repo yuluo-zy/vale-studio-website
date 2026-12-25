@@ -37,6 +37,7 @@ const profileRows = [
   {
     label: t.about.fields.dunsNumber,
     state: formatField(siteConfig.company.dunsNumber, locale),
+    optional: true,
   },
   {
     label: t.about.fields.address,
@@ -68,12 +69,14 @@ const profileRows = [
   {
     label: t.about.fields.euRep,
     state: formatField(siteConfig.company.euRepresentative, locale),
+    optional: true,
   },
   {
     label: t.about.fields.ukRep,
     state: formatField(siteConfig.company.ukRepresentative, locale),
+    optional: true,
   },
-];
+].filter((row) => !row.optional || row.state.filled);
 ---
 
 <BaseLayout

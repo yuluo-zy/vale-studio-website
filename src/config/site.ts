@@ -3,11 +3,8 @@ export type Locale = 'en' | 'zh';
 /**
  * Single source of truth for corporate legal identity, contact channels, and brand metadata.
  *
- * IMPORTANT FOR D-U-N-S & APPLE DEVELOPER VERIFICATION:
- * All company-specific legal fields below are intentionally left blank ("") until your
- * corporate registration, domain, and official email addresses are finalized.
- * Keep values blank here rather than inventing placeholders; the UI automatically renders
- * clean non-clickable pending notices wherever a field is empty.
+ * Optional fields (such as D-U-N-S, ICP filing, and regional representatives) remain empty ("")
+ * until assigned; UI sections omit empty optional rows rather than displaying placeholders.
  */
 export const siteConfig = {
   company: {

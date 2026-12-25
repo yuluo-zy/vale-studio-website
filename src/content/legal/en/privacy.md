@@ -19,10 +19,10 @@ This Privacy Policy describes how **Starloom Studio** (operated by Shandong Heng
 
 We collect only the minimum data necessary to operate optional online capabilities:
 
-1. **Account & Authentication Data:** If you register an optional account or sign in via **Sign in with Apple**, we process your email address (including Apple Private Relay addresses such as `privaterelay.appleid.com`), a secure authentication identifier, and hashed credential or session tokens.
+1. **Account, Device & Authentication Data:** If you register an optional account or sign in via **Sign in with Apple**, we process your email address (including Apple Private Relay addresses such as `privaterelay.appleid.com`), a secure user identifier (User ID), an app-scoped device identifier (Device ID, linked to your account solely for device registration, session management, and account security), and hashed credential or session tokens.
 2. **Cloud Saves & Building Content:** When you enable cloud synchronization, we store your Save V2 project files, creation metadata, and optional thumbnails so you can restore or continue builds across your devices.
 3. **Private Friend Visits & Safety Reports:** If you use private friend-code visits or daily theme previews, we process your chosen display nickname, friend relationships, block lists, and any abuse/UGC reports you submit. Dewshire does not operate an open public social feed.
-4. **Minimal Diagnostics & Security Logs:** Our backend servers maintain short-lived technical logs (such as request timestamps, error codes, and rate-limiting IP hashes) solely to ensure service availability, prevent abuse, and diagnose crashes. We do not collect IDFA or cross-app tracking identifiers.
+4. **Crash Diagnostics & Security Logs:** To ensure service availability, prevent abuse, and diagnose application crashes, we process non-linked crash diagnostics and short-lived server technical logs (such as request timestamps, error codes, and rate-limiting IP hashes). We do not collect IDFA or cross-app tracking identifiers.
 
 ## 3. How We Use Information
 

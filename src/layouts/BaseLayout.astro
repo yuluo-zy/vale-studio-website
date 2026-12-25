@@ -18,14 +18,25 @@ interface Props {
   title: string;
   description: string;
   currentPath: string;
+  noindex?: boolean;
+  alternateLocaleHref?: string;
 }
 
-const { locale, title, description, currentPath } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  currentPath,
+  noindex = false,
+  alternateLocaleHref,
+} = Astro.props;
 const t = getTranslations(locale);
 const origin = getSiteOrigin();
-const enUrl = origin ? `${origin}${getAlternateLocalePath(currentPath, 'en')}` : null;
-const zhUrl = origin ? `${origin}${getAlternateLocalePath(currentPath, 'zh')}` : null;
-const canonicalUrl = origin ? `${origin}${currentPath === '/zh' ? '/zh/' : currentPath}` : null;
+const isNoindex = noindex || currentPath === '/404';
+const enUrl = !isNoindex && origin ? `${origin}${getAlternateLocalePath(currentPath, 'en')}` : null;
+const zhUrl = !isNoindex && origin ? `${origin}${getAlternateLocalePath(currentPath, 'zh')}` : null;
+const canonicalUrl =
+  !isNoindex && origin ? `${origin}${currentPath === '/zh' ? '/zh/' : currentPath}` : null;
 
 const entityName = getEntityDisplayName(locale);
 const gameName = getGameDisplayName(locale);
@@ -83,6 +94,7 @@ const gameJsonLd: Record<string, unknown> = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {isNoindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#F4F7FB" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -116,7 +128,7 @@ const gameJsonLd: Record<string, unknown> = {
     >
       {t.skipToContent}
     </a>
-    <Header locale={locale} currentPath={currentPath} />
+    <Header locale={locale} currentPath={currentPath} switchHref={alternateLocaleHref} />
     <main id="main-content" class="flex-1">
       <slot />
     </main>
